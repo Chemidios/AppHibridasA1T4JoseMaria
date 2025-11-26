@@ -1,0 +1,7 @@
+{
+  "name": "T4A1",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
