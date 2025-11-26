@@ -1,0 +1,64 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Camisas
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Camisas</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container">
+    <div class="image-container">
+      <img src="https://euroserigrafia.com/26137-large_default/camiseta-basica-de-algodon-personalizada.jpg" alt="Camisas" />
+    </div>
+
+    <ion-button expand="block" (click)="getCamisas()" [disabled]="loading">
+      {{ loading ? 'Cargando...' : 'Obtener Camisas' }}
+    </ion-button>
+
+    <ion-button expand="block" color="secondary" (click)="goToHome()">
+      Volver a Terremotos
+    </ion-button>
+
+    <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <ion-card *ngFor="let camisa of camisas">
+      <ion-card-header>
+        <ion-card-title>{{ camisa.marca }} - {{ camisa.modelo }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>ID:</strong> {{ camisa.id }}</p>
+        <p><strong>Marca:</strong> {{ camisa.marca }}</p>
+        <p><strong>Modelo:</strong> {{ camisa.modelo }}</p>
+        <p><strong>Precio:</strong> ${{ camisa.precio | number:'1.2-2' }}</p>
+        
+        <div *ngIf="camisa.categoria">
+          <p><strong>Categoría:</strong></p>
+          <ion-item>
+            <ion-label>
+              <h3>{{ camisa.categoria.nombre }}</h3>
+              <p>ID Categoría: {{ camisa.categoria.id }}</p>
+            </ion-label>
+          </ion-item>
+        </div>
+        <div *ngIf="!camisa.categoria">
+          <p><em>Sin categoría asignada</em></p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div *ngIf="camisas.length === 0 && !loading && !error" class="no-data">
+      Presiona el botón para obtener las camisas de la base de datos
+    </div>
+  </div>
+</ion-content>
